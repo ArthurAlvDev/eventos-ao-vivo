@@ -11,6 +11,7 @@ import { ClockIcon, SearchIcon, ExternalLinkIcon } from './components/Icons';
 import { isFeaturedMatch, sortMatches } from './utils/matchHelpers';
 import { COMMUNITY_LINKS, OFFICIAL_PARTNERS } from './constants/partners';
 import { VERSAO } from './version';
+import ShareBar from './components/ShareBar';
 
 export function App() {
   const { partidas, loading, refreshing, errorNotice, lastUpdated, refresh } = usePartidas();
@@ -335,6 +336,8 @@ export function App() {
           </div>
         </footer>
       )}
+
+      <ShareBar />
 
       <p className="container versao-site" style={{ fontSize: '0.75rem', opacity: 0.6, paddingBottom: '1rem', textAlign: 'center' }}>{VERSAO}</p>
 

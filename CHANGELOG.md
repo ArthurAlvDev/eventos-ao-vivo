@@ -1,6 +1,11 @@
 # Changelog — Radar da Bola (radar.olacdev.com)
 
-Formato: `## V X.XXX.YYY — Agente (IA, contexto, código) — data`, seguido do que mudou.
+Formato: `## V 1.001.008 — Claude (Projeto Claude, 008) — 2026-12-08
+
+- Botões de compartilhar acima da versão no rodapé: WhatsApp, Telegram, X, Facebook, LinkedIn, e-mail e copiar link. No celular aparece "Instagram e outros apps…", que abre o menu do aparelho (o Instagram não tem link de compartilhar na web). `site/src/components/ShareBar.jsx` e `site/src/styles/olac-share.css`, sem script de terceiros.
+- `AGENTES.md`: linhas dos códigos 007 e 008.
+
+## V X.XXX.YYY — Agente (IA, contexto, código) — data`, seguido do que mudou.
 A versão publicada aparece no rodapé do site.
 
 ## V 1.000.002 — Claude (Sincronia OlacDev, 002) — 2026-12-02

@@ -1,0 +1,10 @@
+/* Botões de compartilhar (olac-share.js). Herda cor e fonte da página, funciona em tema claro e escuro. */
+.olac-share { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin: 24px auto 8px; max-width: 960px; }
+.olac-share strong { margin-right: 4px; font-size: 0.9rem; }
+.olac-share a, .olac-share button {
+  display: inline-flex; align-items: center; min-height: 36px; padding: 0 12px; border: 1px solid currentColor;
+  border-radius: 999px; background: transparent; color: inherit; font: inherit; font-size: 0.875rem;
+  text-decoration: none; cursor: pointer; opacity: 0.9;
+}
+.olac-share a:hover, .olac-share button:hover { opacity: 1; text-decoration: underline; }
+.olac-share a:focus-visible, .olac-share button:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
