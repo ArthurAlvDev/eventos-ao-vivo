@@ -14,3 +14,4 @@
 .olac-share-linkedin svg { color: #0A66C2; }
 .olac-share-instagram svg { color: #E4405F; }
 .olac-share-msg { flex-basis: 100%; text-align: center; font-size: 0.85rem; min-height: 1.2em; }
+.olac-share-btn svg[fill="none"],.olac-share-btn svg[fill="none"] path{fill:none;stroke:currentColor}.olac-share-btn svg[fill="currentColor"] path{fill:currentColor;stroke:none}
