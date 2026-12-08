@@ -1,10 +1,16 @@
-/* Botões de compartilhar (olac-share.js). Herda cor e fonte da página, funciona em tema claro e escuro. */
+/* Botões de compartilhar (olac-share.js): só ícones, com nome no aria-label e no title. */
 .olac-share { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin: 24px auto 8px; max-width: 960px; }
 .olac-share strong { margin-right: 4px; font-size: 0.9rem; }
-.olac-share a, .olac-share button {
-  display: inline-flex; align-items: center; min-height: 36px; padding: 0 12px; border: 1px solid currentColor;
-  border-radius: 999px; background: transparent; color: inherit; font: inherit; font-size: 0.875rem;
-  text-decoration: none; cursor: pointer; opacity: 0.9;
+.olac-share-btn {
+  display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0;
+  border: 1px solid color-mix(in srgb, currentColor 35%, transparent); border-radius: 999px; background: transparent; color: inherit; cursor: pointer;
+  opacity: 0.85; transition: opacity .15s, transform .15s;
 }
-.olac-share a:hover, .olac-share button:hover { opacity: 1; text-decoration: underline; }
-.olac-share a:focus-visible, .olac-share button:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+.olac-share-btn:hover { opacity: 1; transform: translateY(-1px); }
+.olac-share-btn:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; opacity: 1; }
+.olac-share-whatsapp svg { color: #25D366; }
+.olac-share-telegram svg { color: #26A5E4; }
+.olac-share-facebook svg { color: #0866FF; }
+.olac-share-linkedin svg { color: #0A66C2; }
+.olac-share-instagram svg { color: #E4405F; }
+.olac-share-msg { flex-basis: 100%; text-align: center; font-size: 0.85rem; min-height: 1.2em; }
