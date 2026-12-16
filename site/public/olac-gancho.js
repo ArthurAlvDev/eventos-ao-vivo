@@ -17,11 +17,16 @@
      data-fav="off"                                  desliga só o lembrete de favoritos
      data-hook="off"                                 desliga só o gancho (saída do site)
 
+   Banner da home (pede para seguir as redes, salvar nos favoritos e voltar todo dia):
+     <div data-olac-apoio></div>   (opcionais: data-lang, data-title, data-text, data-fav-text, data-social, style="--og-hi:#cor")
+   Com o banner na tela, a faixa de redes e o lembrete de favoritos do fim da página não se repetem.
+   Fica no fluxo da página, sem cobrir nada. Fechar no X esconde por 30 dias.
+
    O lembrete de favoritos aparece depois de engajamento (2ª visita, rolagem longa ou 90 s),
    no máximo uma vez por sessão, e some quando a pessoa dispensa (7 dias) ou diz que já salvou (1 ano). */
 (function () {
   'use strict';
-  var V = '1.0.0';
+  var V = '1.1.0';
   var STORE = 'olac-gancho:v1';
 
   var SVG = {
@@ -47,6 +52,7 @@
 
   var TXT = {
     pt: {
+      apoioTitle: 'Aqui é tudo grátis. Ajude seguindo a gente!', apoioText: 'Cada seguidor ajuda o OlacDev a continuar criando.', apoioFav: 'Salve nos favoritos e volte todo dia.', apoioHow: 'Como salvar', apoioClose: 'Fechar este aviso',
       hookKicker: 'Ainda tem mais', hookTitle: 'Não pare por aqui', hookText: 'Tem mais conteúdo grátis esperando por você.', hookCta: 'Continuar',
       favTitle: 'Gostou? Salve nos favoritos', favText: 'Assim você volta em um clique e não perde o que viu.',
       favHow: 'No computador: aperte Ctrl + D (no Mac: Cmd + D) e confirme. No celular: abra o menu do navegador e toque em "Adicionar aos favoritos" (no iPhone: Compartilhar, depois "Adicionar aos Favoritos").',
@@ -55,6 +61,7 @@
       toastTitle: 'Antes de sair', toastClose: 'Fechar', opens: ' (abre em nova aba)'
     },
     en: {
+      apoioTitle: 'Everything here is free. Help us by following!', apoioText: 'Every follower helps OlacDev keep creating.', apoioFav: 'Bookmark this site and come back every day.', apoioHow: 'How to save', apoioClose: 'Close this notice',
       hookKicker: 'There is more', hookTitle: 'Do not stop here', hookText: 'More free content is waiting for you.', hookCta: 'Continue',
       favTitle: 'Liked it? Bookmark this site', favText: 'Then you come back in one click and keep what you found.',
       favHow: 'On a computer: press Ctrl + D (Mac: Cmd + D) and confirm. On a phone: open the browser menu and tap "Add to favorites" (iPhone: Share, then "Add to Favorites").',
@@ -63,6 +70,7 @@
       toastTitle: 'Before you go', toastClose: 'Close', opens: ' (opens in a new tab)'
     },
     es: {
+      apoioTitle: 'Aquí todo es gratis. ¡Ayúdanos siguiéndonos!', apoioText: 'Cada seguidor ayuda a OlacDev a seguir creando.', apoioFav: 'Guarda el sitio en favoritos y vuelve todos los días.', apoioHow: 'Cómo guardar', apoioClose: 'Cerrar este aviso',
       hookKicker: 'Todavía hay más', hookTitle: 'No pares aquí', hookText: 'Hay más contenido gratis esperando por ti.', hookCta: 'Continuar',
       favTitle: '¿Te gustó? Guarda el sitio en favoritos', favText: 'Así vuelves en un clic y no pierdes lo que viste.',
       favHow: 'En la computadora: pulsa Ctrl + D (Mac: Cmd + D) y confirma. En el celular: abre el menú del navegador y toca "Añadir a favoritos" (iPhone: Compartir y luego "Añadir a Favoritos").',
@@ -92,7 +100,7 @@
     '.olac-gancho-fav-how{display:none;border-left:3px solid var(--og-hi);padding-left:10px}' +
     '.olac-gancho-fav-how[data-open="1"]{display:block}' +
     '.olac-gancho-fav-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}' +
-    '.olac-gancho-fav-actions button{min-height:40px;padding:6px 12px;border-radius:10px;border:1px solid var(--og-line);background:transparent;color:var(--og-ink);font:inherit;font-size:13px;font-weight:600;cursor:pointer}' +
+    '.olac-gancho-fav-actions button{min-height:44px;padding:6px 12px;border-radius:10px;border:1px solid var(--og-line);background:transparent;color:var(--og-ink);font:inherit;font-size:13px;font-weight:600;cursor:pointer}' +
     '.olac-gancho-fav-actions button:hover{border-color:var(--og-hi)}' +
     '.olac-gancho-fav-actions .olac-gancho-yes{background:var(--og-hi);color:#0B0B0C;border-color:transparent}' +
     '.olac-gancho-social{grid-column:1/-1;display:flex;align-items:center;gap:12px;flex-wrap:wrap;border-top:1px solid var(--og-line);padding-top:12px;margin-top:2px}' +
@@ -108,9 +116,9 @@
     '.olac-gancho-toast-txt{flex:1;min-width:0}' +
     '.olac-gancho-toast-k{display:block;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#C6F04F;margin-bottom:4px}' +
     '.olac-gancho-toast-t{display:block;font-size:15px;font-weight:700;line-height:1.3}' +
-    '.olac-gancho-toast a{display:inline-flex;align-items:center;gap:6px;margin-top:8px;min-height:40px;color:#C6F04F;font-weight:700;font-size:14px}' +
+    '.olac-gancho-toast a{display:inline-flex;align-items:center;gap:6px;margin-top:8px;min-height:44px;color:#C6F04F;font-weight:700;font-size:14px}' +
     '.olac-gancho-toast a svg{width:16px;height:16px}' +
-    '.olac-gancho-toast-close{flex-shrink:0;width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;border-radius:10px;border:1px solid rgba(255,255,255,.16);background:transparent;color:#F2F3EC;cursor:pointer}' +
+    '.olac-gancho-toast-close{flex-shrink:0;width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:10px;border:1px solid rgba(255,255,255,.16);background:transparent;color:#F2F3EC;cursor:pointer}' +
     '.olac-gancho-toast-close svg{width:18px;height:18px}' +
     '@media (prefers-reduced-motion:reduce){.olac-gancho-cta,.olac-gancho-social a{transition:none}.olac-gancho-cta:hover,.olac-gancho-social a:hover{transform:none}}';
   // A regra do usuário para alto contraste: cores passam de 4.5:1 no fundo escuro e no claro.
@@ -122,6 +130,27 @@
     '.olac-gancho-light .olac-gancho-cta,.olac-gancho-light .olac-gancho-fav-actions .olac-gancho-yes{color:#fff}' +
     '.olac-gancho-light .olac-gancho-social a{background:rgba(0,0,0,.03)}' +
     '.olac-gancho-light .olac-gancho-social a:hover{border-color:var(--og-social-light);color:var(--og-social-light)}';
+
+  // Banner da home.
+  CSS += '.olac-gancho.olac-apoio{margin:24px auto;text-align:left}.olac-apoio[hidden]{display:none}' +
+    '.olac-apoio-card{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;border:1px solid var(--og-hi);border-radius:16px;padding:16px 60px 16px 18px;background:rgba(255,255,255,.04)}' +
+    '.olac-gancho-light .olac-apoio-card{background:rgba(0,0,0,.03)}' +
+    '.olac-apoio-txt{flex:1 1 280px;min-width:0}' +
+    '.olac-apoio .olac-apoio-title{margin:0;font-size:18px;font-weight:800;line-height:1.3;color:var(--og-ink)}' +
+    '.olac-apoio-txt p{margin:4px 0 0;font-size:15px;line-height:1.45;color:var(--og-sub)}' +
+    '.olac-apoio .olac-gancho-social{border:0;padding:0;margin:0}' +
+    '.olac-apoio-fav{flex:1 1 100%;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-size:15px;font-weight:700;line-height:1.4;color:var(--og-ink)}' +
+    '.olac-apoio-fav svg{width:20px;height:20px;flex-shrink:0;color:var(--og-hi)}.olac-apoio-fav>span{flex:0 1 auto;min-width:0;max-width:calc(100% - 30px)}' +
+    '.olac-apoio button{font:inherit;cursor:pointer;color:var(--og-ink);background:transparent;min-height:44px;min-width:44px}' +
+    '.olac-apoio-how{border:0;padding:0 6px;font-size:15px;font-weight:700;text-decoration:underline;text-underline-offset:3px}' +
+    '.olac-apoio-steps{flex:1 1 100%;margin:0;font-size:14px;font-weight:400;line-height:1.5;color:var(--og-sub)}.olac-apoio-steps[hidden]{display:none}' +
+    '.olac-apoio-close{position:absolute;top:8px;right:8px;border:0;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;padding:0}' +
+    '.olac-apoio-close svg{width:18px;height:18px}' +
+    '.olac-apoio button:focus-visible{outline:3px solid var(--og-hi);outline-offset:2px}' +
+    '@media (max-width:559px){.olac-apoio-card{padding:14px}.olac-apoio .olac-apoio-title{padding-right:40px}.olac-apoio .olac-gancho-social ul{gap:6px}.olac-apoio-fav>span{flex:1 1 0}}';
+
+  CSS += 'body:has(.olac-apoio:not([hidden])) .olac-gancho:not(.olac-apoio) :is(.olac-gancho-social,.olac-gancho-fav){display:none}' +
+    'body:has(.olac-apoio:not([hidden])) .olac-gancho-card:not(:has(.olac-gancho-hook)){display:none}';
 
   function esc(s) {
     return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; });
@@ -163,18 +192,27 @@
     } catch (e) { return false; }
   }
   function channel(v) { v = v / 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }
-  function pageIsLight() {
+  function pageIsLight(el) {
     try {
       var read = function (node) {
         var m = getComputedStyle(node).backgroundColor.match(/rgba?\(([^)]+)\)/);
         return m ? m[1].split(',').map(Number) : null;
       };
-      var p = read(document.body);
-      if (!p || (p.length > 3 && p[3] === 0)) p = read(document.documentElement);
+      var p = null, node = (el && el.parentElement) || document.body;
+      for (; node; node = node.parentElement) {
+        p = read(node);
+        if (p && !(p.length > 3 && p[3] < 0.5)) break;
+        p = null;
+      }
       if (!p) return false;
       var L = 0.2126 * channel(p[0]) + 0.7152 * channel(p[1]) + 0.0722 * channel(p[2]);
       return L > 0.45;
     } catch (e) { return false; }
+  }
+
+  // Em tela de toque não há Ctrl + D: o botão abre o passo a passo em vez de citar o atalho.
+  function favHint(T) {
+    try { return window.matchMedia('(pointer: coarse)').matches ? T.favHowBtn : T.favHint; } catch (e) { return T.favHint; }
   }
 
   var toastEl = null, lastFocused = null;
@@ -224,19 +262,15 @@
     var today = Date.now();
     var favAllowed = function () {
       var s = readStore();
-      return !favOff && !isStandalone() &&
+      return !favOff && !isStandalone() && !document.querySelector('.olac-apoio:not([hidden])') &&
         !(s.favDismissedUntil && s.favDismissedUntil > Date.now()) &&
         ((s.visits || 0) >= 2 || (s.engagedAt && Date.now() - s.engagedAt < 1000 * 60 * 60 * 24 * 180));
     };
 
-    var cards = social.map(function (s) {
-      var name = SOCIAL_NAMES[s.id] || s.id;
-      return '<li><a href="' + esc(s.href) + '" target="_blank" rel="noopener" aria-label="' + esc(name + T.opens) +
-        '" title="' + esc(name) + '" style="--og-social:' + (SOCIAL_COLORS[s.id] || '#C6F04F') + ';--og-social-light:' + (SOCIAL_COLORS_LIGHT[s.id] || '#3F6100') + '">' + SVG[s.id] + '</a></li>';
-    }).join('');
+    var cards = socialItems(social, T);
 
     el.classList.add('olac-gancho');
-    if (pageIsLight()) el.classList.add('olac-gancho-light');
+    if (pageIsLight(el)) el.classList.add('olac-gancho-light');
     el.setAttribute('role', 'complementary');
     el.setAttribute('aria-label', socialLabel);
     el.innerHTML =
@@ -255,7 +289,7 @@
             '<p class="olac-gancho-fav-how" id="olac-gancho-how">' + esc(T.favHow) + '</p>' +
             '<div class="olac-gancho-fav-actions">' +
               '<button type="button" class="olac-gancho-yes">' + esc(T.favSaved) + '</button>' +
-              '<button type="button" class="olac-gancho-how-btn" aria-expanded="false" aria-controls="olac-gancho-how">' + esc(T.favHint) + '</button>' +
+              '<button type="button" class="olac-gancho-how-btn" aria-expanded="false" aria-controls="olac-gancho-how">' + esc(favHint(T)) + '</button>' +
               '<button type="button" class="olac-gancho-later">' + esc(T.favLater) + '</button>' +
             '</div>' +
           '</div>') +
@@ -276,7 +310,7 @@
         var open = how.getAttribute('data-open') === '1';
         how.setAttribute('data-open', open ? '0' : '1');
         howBtn.setAttribute('aria-expanded', open ? 'false' : 'true');
-        howBtn.textContent = open ? T.favHint : T.favHowClose;
+        howBtn.textContent = open ? favHint(T) : T.favHowClose;
       });
     };
     var revealFav = function () {
@@ -305,6 +339,48 @@
     }
   }
 
+  function socialItems(social, T) {
+    return social.map(function (s) {
+      var name = SOCIAL_NAMES[s.id] || s.id;
+      return '<li><a href="' + esc(s.href) + '" target="_blank" rel="noopener" aria-label="' + esc(name + T.opens) +
+        '" title="' + esc(name) + '" style="--og-social:' + (SOCIAL_COLORS[s.id] || '#C6F04F') + ';--og-social-light:' + (SOCIAL_COLORS_LIGHT[s.id] || '#3F6100') + '">' + SVG[s.id] + '</a></li>';
+    }).join('');
+  }
+
+  var apoioSeq = 0;
+  function renderApoio(el) {
+    if (el.getAttribute('data-olac-apoio-done')) return;
+    el.setAttribute('data-olac-apoio-done', V);
+    var st = readStore();
+    if (st.apoioHiddenUntil && st.apoioHiddenUntil > Date.now()) { el.hidden = true; return; }
+    var T = TXT[lang(el)], id = 'olac-apoio-steps-' + (++apoioSeq);
+    el.classList.add('olac-gancho', 'olac-apoio');
+    if (pageIsLight(el)) el.classList.add('olac-gancho-light');
+    el.setAttribute('role', 'region');
+    el.setAttribute('aria-label', T.socialLabel);
+    el.innerHTML =
+      '<div class="olac-apoio-card">' +
+        '<div class="olac-apoio-txt"><p class="olac-apoio-title">' + esc(el.getAttribute('data-title') || T.apoioTitle) + '</p><p>' + esc(el.getAttribute('data-text') || T.apoioText) + '</p></div>' +
+        '<div class="olac-gancho-social"><ul>' + socialItems(parseSocial(el.getAttribute('data-social') || DEFAULT_SOCIAL), T) + '</ul></div>' +
+        (isStandalone() ? '' :
+          '<div class="olac-apoio-fav">' + SVG.star + '<span>' + esc(el.getAttribute('data-fav-text') || T.apoioFav) + '</span>' +
+            '<button type="button" class="olac-apoio-how" aria-expanded="false" aria-controls="' + id + '">' + esc(T.apoioHow) + '</button>' +
+            '<p class="olac-apoio-steps" id="' + id + '" hidden>' + esc(T.favHow) + '</p></div>') +
+        '<button type="button" class="olac-apoio-close" aria-label="' + esc(T.apoioClose) + '">' + SVG.close + '</button>' +
+      '</div>';
+    var how = el.querySelector('.olac-apoio-how');
+    if (how) how.addEventListener('click', function () {
+      var p = el.querySelector('.olac-apoio-steps');
+      p.hidden = !p.hidden;
+      how.setAttribute('aria-expanded', p.hidden ? 'false' : 'true');
+      how.textContent = p.hidden ? T.apoioHow : T.favHowClose;
+    });
+    el.querySelector('.olac-apoio-close').addEventListener('click', function () {
+      var s = readStore(); s.apoioHiddenUntil = Date.now() + 1000 * 60 * 60 * 24 * 30; writeStore(s);
+      el.hidden = true;
+    });
+  }
+
   function mountAll(root) {
     if (!document.getElementById('olac-gancho-css')) {
       var st = document.createElement('style');
@@ -312,6 +388,8 @@
       st.textContent = CSS;
       document.head.appendChild(st);
     }
+    var ap = (root || document).querySelectorAll('[data-olac-apoio]');
+    for (var j = 0; j < ap.length; j++) renderApoio(ap[j]);
     var els = (root || document).querySelectorAll('[data-olac-gancho]');
     for (var i = 0; i < els.length; i++) render(els[i]);
   }
@@ -357,15 +435,16 @@
   // Apps em React montam o elemento depois: observa a página e desenha os que aparecerem.
   if ('MutationObserver' in window) {
     new MutationObserver(function () {
-      if (document.querySelector('[data-olac-gancho]:not([data-olac-gancho-done])')) mountAll();
+      if (document.querySelector('[data-olac-gancho]:not([data-olac-gancho-done]),[data-olac-apoio]:not([data-olac-apoio-done])')) mountAll();
     }).observe(document.documentElement, { childList: true, subtree: true });
     // Tema claro/escuro trocado sem recarregar: reavalia o contraste do bloco.
     var syncTheme = function () {
-      var light = pageIsLight();
       var els = document.querySelectorAll('.olac-gancho');
-      for (var i = 0; i < els.length; i++) els[i].classList.toggle('olac-gancho-light', light);
+      for (var i = 0; i < els.length; i++) els[i].classList.toggle('olac-gancho-light', pageIsLight(els[i]));
     };
-    new MutationObserver(syncTheme).observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'style', 'data-theme'] });
-    new MutationObserver(syncTheme).observe(document.body, { attributes: true, attributeFilter: ['class', 'style', 'data-theme'] });
+    // Segunda leitura depois da transição de cor do site.
+    var themeChanged = function () { syncTheme(); setTimeout(syncTheme, 500); };
+    new MutationObserver(themeChanged).observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'style', 'data-theme'] });
+    new MutationObserver(themeChanged).observe(document.body, { attributes: true, attributeFilter: ['class', 'style', 'data-theme'] });
   }
 })();

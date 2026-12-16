@@ -185,6 +185,8 @@ export function App() {
           onClearFilters={clearFilters}
         />
 
+        <div data-olac-apoio data-lang="pt" style={{ "--og-hi": "#10b981", maxWidth: "none" }} />
+
         {loading ? (
           <div className="matches-grid">
             {Array.from({ length: 6 }).map((_, idx) => (

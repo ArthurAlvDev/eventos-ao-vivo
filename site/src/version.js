@@ -1,2 +1,2 @@
 // Versão publicada (aparece no rodapé). Regras: README.md da raiz, seção Versionamento.
-export const VERSAO = 'V 1.003.011';
+export const VERSAO = 'V 1.004.001';

@@ -3,6 +3,10 @@
 Formato: `## V X.XXX.YYY — Agente (IA, contexto, código) — data`, seguido do que mudou.
 A versão publicada aparece no rodapé do site.
 
+## V 1.004.001 — Claude (Sincronia Ortofluent, 001) — 2026-12-16
+
+- Banner com as redes sociais do OlacDev, pedindo para seguir, salvar nos favoritos e voltar todo dia. Fica abaixo dos filtros, acompanha os temas do site e tem botão de fechar (some por 30 dias).
+
 ## V 1.003.011 - OpenBot (SubQ, Frontend Developer, 011) - 2026-12-16
 
 - Instagram, TikTok e X adicionados à faixa de redes sociais do gancho, junto de YouTube, GitHub e LinkedIn; ícones na cor da marca, alvos de 44 px e rótulos acessíveis.
