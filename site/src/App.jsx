@@ -11,6 +11,7 @@ import { ClockIcon, SearchIcon, ExternalLinkIcon } from './components/Icons';
 import { isFeaturedMatch, sortMatches } from './utils/matchHelpers';
 import { COMMUNITY_LINKS, OFFICIAL_PARTNERS } from './constants/partners';
 import { VERSAO } from './version';
+import { OlacGancho } from './components/OlacGancho';
 import ShareBar from './components/ShareBar';
 
 export function App() {
@@ -338,6 +339,8 @@ export function App() {
       )}
 
       <ShareBar />
+
+      <OlacGancho />
 
       <p className="container versao-site" style={{ fontSize: '0.75rem', opacity: 0.6, paddingBottom: '1rem', textAlign: 'center' }}>{VERSAO}</p>
 
