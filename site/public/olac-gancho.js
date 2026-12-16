@@ -42,8 +42,8 @@
   var SOCIAL_COLORS = { youtube: '#FF0033', instagram: '#E1306C', github: '#E7E7EA', linkedin: '#0A66C2', x: '#E7E7EA', tiktok: '#25F4EE', whatsapp: '#25D366' };
   var SOCIAL_COLORS_LIGHT = { youtube: '#C4001D', instagram: '#B22C64', github: '#18181B', linkedin: '#0A66C2', x: '#18181B', tiktok: '#0B7F86', whatsapp: '#117A3F' };
 
-  // Redes conhecidas do OlacDev (sem handle de Instagram inventado).
-  var DEFAULT_SOCIAL = 'youtube=https://www.youtube.com/@OlacDevBR github=https://github.com/ArthurAlvDev linkedin=https://www.linkedin.com/in/arthur-alves-bb8b66238';
+  // Redes do OlacDev. Handles confirmados pelo dono em 2026-12-16.
+  var DEFAULT_SOCIAL = 'youtube=https://www.youtube.com/@OlacDevBR instagram=https://www.instagram.com/olacdevbr tiktok=https://www.tiktok.com/@olacdevbr x=https://x.com/olacdevbr github=https://github.com/ArthurAlvDev linkedin=https://www.linkedin.com/in/arthur-alves-bb8b66238';
 
   var TXT = {
     pt: {

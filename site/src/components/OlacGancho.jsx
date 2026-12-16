@@ -31,7 +31,7 @@ export function OlacGancho() {
         ref={ref}
         data-olac-gancho
         data-hook-href="/"
-        data-social="youtube=https://www.youtube.com/@OlacDevBR github=https://github.com/ArthurAlvDev linkedin=https://www.linkedin.com/in/arthur-alves-bb8b66238"
+        data-social="youtube=https://www.youtube.com/@OlacDevBR instagram=https://www.instagram.com/olacdevbr tiktok=https://www.tiktok.com/@olacdevbr x=https://x.com/olacdevbr github=https://github.com/ArthurAlvDev linkedin=https://www.linkedin.com/in/arthur-alves-bb8b66238"
       />
     </div>
   );

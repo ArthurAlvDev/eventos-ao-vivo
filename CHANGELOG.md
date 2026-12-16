@@ -3,6 +3,10 @@
 Formato: `## V X.XXX.YYY — Agente (IA, contexto, código) — data`, seguido do que mudou.
 A versão publicada aparece no rodapé do site.
 
+## V 1.003.011 - OpenBot (SubQ, Frontend Developer, 011) - 2026-12-16
+
+- Instagram, TikTok e X adicionados à faixa de redes sociais do gancho, junto de YouTube, GitHub e LinkedIn; ícones na cor da marca, alvos de 44 px e rótulos acessíveis.
+
 ## V 1.002.011 - OpenBot (SubQ, Frontend Developer, 011) - 2026-12-16
 
 - Gancho de retenção, lembrete de favoritos e faixa de redes sociais no fim de todas as páginas (`site/public/olac-gancho.js` + `site/src/components/OlacGancho.jsx`, montado no `App`). O gancho leva ao início; o lembrete para salvar nos favoritos aparece só depois de engajamento e pode ser dispensado; o aviso de saída (desktop) mostra o gancho no máximo uma vez por semana.
